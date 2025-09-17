@@ -31,6 +31,20 @@
                         <span class="checkmark"></span>
                         Color Blind Friendly Mode
                     </label>
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="personalizedAudio">
+                        <span class="checkmark"></span>
+                        Personalized Audio Mode
+                    </label>
+                    <div class="audio-settings" id="audioSettings" style="display: none;">
+                        <label class="setting-label">Hearing Profile:</label>
+                        <select id="hearingProfile">
+                            <option value="normal">Normal Hearing</option>
+                            <option value="highFrequency">High Frequency Loss</option>
+                            <option value="lowFrequency">Low Frequency Loss</option>
+                            <option value="balanced">Balanced Enhancement</option>
+                        </select>
+                    </div>
                 </div>
                 <button id="startBtn">Start Game</button>
             </div>

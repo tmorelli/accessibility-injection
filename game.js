@@ -25,6 +25,9 @@ class RhythmGame {
         this.rightHitZone = document.getElementById('rightHitZone');
 
         this.colorBlindMode = false;
+        this.personalizedAudio = false;
+        this.hearingProfile = 'normal';
+
         this.colorSchemes = {
             normal: {
                 primary: '#00ffff',
@@ -37,6 +40,33 @@ class RhythmGame {
                 hit: '#0099ff',
                 miss: '#ff6600',
                 perfect: '#9900ff'
+            }
+        };
+
+        this.audioProfiles = {
+            normal: {
+                hitFreq: 800,
+                missFreq: 200,
+                bgBaseFreqs: [523, 659, 784, 659],
+                volumeMultiplier: 1.0
+            },
+            highFrequency: {
+                hitFreq: 400,
+                missFreq: 150,
+                bgBaseFreqs: [262, 330, 392, 330],
+                volumeMultiplier: 1.3
+            },
+            lowFrequency: {
+                hitFreq: 1200,
+                missFreq: 300,
+                bgBaseFreqs: [784, 988, 1175, 988],
+                volumeMultiplier: 1.2
+            },
+            balanced: {
+                hitFreq: 600,
+                missFreq: 250,
+                bgBaseFreqs: [392, 494, 588, 494],
+                volumeMultiplier: 1.1
             }
         };
 
@@ -69,11 +99,13 @@ class RhythmGame {
     }
 
     playHitSound() {
-        this.createTone(800, 0.1, 0.2);
+        const profile = this.getCurrentAudioProfile();
+        this.createTone(profile.hitFreq, 0.1, 0.2 * profile.volumeMultiplier);
     }
 
     playMissSound() {
-        this.createTone(200, 0.3, 0.15);
+        const profile = this.getCurrentAudioProfile();
+        this.createTone(profile.missFreq, 0.3, 0.15 * profile.volumeMultiplier);
     }
 
     playGameOverSound() {
@@ -91,12 +123,13 @@ class RhythmGame {
     playBackgroundLoop() {
         if (!this.bgMusicPlaying || this.gameState !== 'playing') return;
 
-        const beats = [523, 659, 784, 659];
+        const profile = this.getCurrentAudioProfile();
+        const beats = profile.bgBaseFreqs;
         let beatIndex = 0;
 
         const playBeat = () => {
             if (!this.bgMusicPlaying || this.gameState !== 'playing') return;
-            this.createTone(beats[beatIndex], 0.2, 0.05);
+            this.createTone(beats[beatIndex], 0.2, 0.05 * profile.volumeMultiplier);
             beatIndex = (beatIndex + 1) % beats.length;
             setTimeout(playBeat, 500);
         };
@@ -118,10 +151,17 @@ class RhythmGame {
         this.finalScoreElement = document.getElementById('finalScore');
         this.roundsCompletedElement = document.getElementById('roundsCompleted');
         this.colorBlindModeCheckbox = document.getElementById('colorBlindMode');
+        this.personalizedAudioCheckbox = document.getElementById('personalizedAudio');
+        this.hearingProfileSelect = document.getElementById('hearingProfile');
+        this.audioSettingsDiv = document.getElementById('audioSettings');
     }
 
     getCurrentColorScheme() {
         return this.colorBlindMode ? this.colorSchemes.colorBlind : this.colorSchemes.normal;
+    }
+
+    getCurrentAudioProfile() {
+        return this.personalizedAudio ? this.audioProfiles[this.hearingProfile] : this.audioProfiles.normal;
     }
 
     setupEventListeners() {
@@ -140,6 +180,10 @@ class RhythmGame {
 
         document.addEventListener('keyup', (e) => {
             this.handleKeyUp(e);
+        });
+
+        this.personalizedAudioCheckbox.addEventListener('change', (e) => {
+            this.audioSettingsDiv.style.display = e.target.checked ? 'block' : 'none';
         });
     }
 
@@ -183,6 +227,8 @@ class RhythmGame {
 
     startGame() {
         this.colorBlindMode = this.colorBlindModeCheckbox.checked;
+        this.personalizedAudio = this.personalizedAudioCheckbox.checked;
+        this.hearingProfile = this.hearingProfileSelect.value;
         this.gameState = 'playing';
         this.startScreen.style.display = 'none';
         this.gameOverScreen.style.display = 'none';
