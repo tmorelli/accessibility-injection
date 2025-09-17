@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rhythm Runner - Beat Saber Style Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="ui-overlay">
+            <div class="score-display">
+                <div class="score">Score: <span id="score">0</span></div>
+                <div class="misses">Misses: <span id="misses">0</span>/3</div>
+                <div class="timer">Time: <span id="timer">30</span>s</div>
+                <div class="round">Round: <span id="round">1</span></div>
+            </div>
+            <div class="game-over-screen" id="gameOverScreen" style="display: none;">
+                <h2>Game Over!</h2>
+                <p>Final Score: <span id="finalScore">0</span></p>
+                <p>Rounds Completed: <span id="roundsCompleted">0</span></p>
+                <button id="restartBtn">Play Again</button>
+            </div>
+            <div class="start-screen" id="startScreen">
+                <h1>Rhythm Runner</h1>
+                <p>Press A/D or Left/Right arrows to hit the beats!</p>
+                <p>Don't miss more than 3 beats per round!</p>
+                <button id="startBtn">Start Game</button>
+            </div>
+        </div>
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        <div class="hit-zones">
+            <div class="hit-zone left" id="leftHitZone">A</div>
+            <div class="hit-zone right" id="rightHitZone">D</div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
