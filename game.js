@@ -24,6 +24,22 @@ class RhythmGame {
         this.leftHitZone = document.getElementById('leftHitZone');
         this.rightHitZone = document.getElementById('rightHitZone');
 
+        this.colorBlindMode = false;
+        this.colorSchemes = {
+            normal: {
+                primary: '#00ffff',
+                hit: '#00ff00',
+                miss: '#ff0000',
+                perfect: '#ffff00'
+            },
+            colorBlind: {
+                primary: '#ffffff',
+                hit: '#0099ff',
+                miss: '#ff6600',
+                perfect: '#9900ff'
+            }
+        };
+
         this.initializeAudio();
         this.initializeElements();
         this.setupEventListeners();
@@ -101,6 +117,11 @@ class RhythmGame {
         this.gameOverScreen = document.getElementById('gameOverScreen');
         this.finalScoreElement = document.getElementById('finalScore');
         this.roundsCompletedElement = document.getElementById('roundsCompleted');
+        this.colorBlindModeCheckbox = document.getElementById('colorBlindMode');
+    }
+
+    getCurrentColorScheme() {
+        return this.colorBlindMode ? this.colorSchemes.colorBlind : this.colorSchemes.normal;
     }
 
     setupEventListeners() {
@@ -161,6 +182,7 @@ class RhythmGame {
     }
 
     startGame() {
+        this.colorBlindMode = this.colorBlindModeCheckbox.checked;
         this.gameState = 'playing';
         this.startScreen.style.display = 'none';
         this.gameOverScreen.style.display = 'none';
@@ -307,7 +329,9 @@ class RhythmGame {
     render() {
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
-        this.ctx.strokeStyle = '#00ffff';
+        const colors = this.getCurrentColorScheme();
+
+        this.ctx.strokeStyle = colors.primary;
         this.ctx.lineWidth = 2;
         this.ctx.setLineDash([5, 5]);
         this.ctx.beginPath();
@@ -318,22 +342,22 @@ class RhythmGame {
 
         for (let obj of this.fallingObjects) {
             if (obj.hit) {
-                this.ctx.fillStyle = '#00ff00';
-                this.ctx.shadowColor = '#00ff00';
+                this.ctx.fillStyle = colors.hit;
+                this.ctx.shadowColor = colors.hit;
                 this.ctx.shadowBlur = 20;
             } else if (obj.missed) {
-                this.ctx.fillStyle = '#ff0000';
-                this.ctx.shadowColor = '#ff0000';
+                this.ctx.fillStyle = colors.miss;
+                this.ctx.shadowColor = colors.miss;
                 this.ctx.shadowBlur = 20;
             } else {
                 const distance = Math.abs(obj.y - this.hitZoneY);
                 if (distance < this.hitWindow) {
-                    this.ctx.fillStyle = '#ffff00';
-                    this.ctx.shadowColor = '#ffff00';
+                    this.ctx.fillStyle = colors.perfect;
+                    this.ctx.shadowColor = colors.perfect;
                     this.ctx.shadowBlur = 15;
                 } else {
-                    this.ctx.fillStyle = '#00ffff';
-                    this.ctx.shadowColor = '#00ffff';
+                    this.ctx.fillStyle = colors.primary;
+                    this.ctx.shadowColor = colors.primary;
                     this.ctx.shadowBlur = 10;
                 }
             }

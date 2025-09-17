@@ -142,6 +142,29 @@ body {
     box-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
 }
 
+.settings {
+    margin: 20px 0;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    cursor: pointer;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.checkbox-container input {
+    margin-right: 10px;
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+.checkbox-container:hover {
+    color: #00ffff;
+}
+
 .hit-effect {
     position: absolute;
     width: 100px;
